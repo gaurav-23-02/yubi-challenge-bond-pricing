@@ -1,9 +1,10 @@
 # Submission Header: Problem 1 – High-Precision Bond Pricing Engine
 
-**Candidate Name:** [Full Name]
-**Institution & Roll Identifier:** [College Name | Roll Number]
-**GitHub Repository Link:** [URL]
-**Target Commit Hash:** [SHA]
+Name: Gaurav Kumar
+College: VIT Bhopal University
+Reg. Number:23BEY10041
+Repo Link:https://github.com/gaurav-23-02/yubi-challenge-bond-pricing
+Target Commit SHA: 
 
 ## 1. Problem Definition
 Price thousands of bonds from term sheets, deterministically and fast. It applies each bond's real conventions (day count, business-day roll, stubs, end-of-month, ex-dividend) and converts both ways between price and yield. It also outputs risk, Z-spread, and demand elasticity for quoting.
