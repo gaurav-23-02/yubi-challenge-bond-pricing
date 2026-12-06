@@ -16,7 +16,6 @@ Price thousands of bonds from term sheets, deterministically and fast. It applie
 
 **Trade-offs:**
 * float64, not Decimal: the pricing maths needs pow and log, and float64 is still bit-reproducible (§5).
-* Python for date logic, NumPy for the hot path.
 * ICMA street convention throughout; money-market treatment of the final period is out of scope.
 
 ## 3. User Interface
@@ -25,7 +24,7 @@ CLI (`python -m bondengine demo|price|bench|generate`); CSV in, CSV/JSON out.
 ## 4. System Architecture & Technical Approach
 **Pricing:** Dirty = Σ CFₖ(1+y/f)^-(w+k), where w is the ICMA fraction of the current period still to run, so stubs are exact. Accrued uses the bond's own day count. Ex-dividend gives negative accrued and drops the next coupon. Duration, convexity, DV01 and yield elasticity (−D·y) are closed-form.
 
-**Curve:** log-linear discount factors, bootstrapped one pillar per benchmark.
+**Curve:** log-linear discount factors; sequential bootstrap.
 
 **Demand:** log-log OLS gives the elasticity e. The quote is P* = C·e/(1+e) (Lerner rule), clamped to ±50 bp.
 
@@ -74,7 +73,7 @@ Regenerated in `out/benchmark.json` on every run.
   * The bottleneck is the Python schedule build (~35 s).
 * **Remediation:**
   * Cache views per (bond, settle) and rebuild only bonds crossing a coupon or ex-dividend date.
-  * Use a process pool, or Rust/Numba, for the build.
+  * Parallelise the build (process pool or Rust).
   * Shard by bond ID; output stays identical because results don't depend on batch composition.
 
 ## 8. AI Assistance Audit Log
